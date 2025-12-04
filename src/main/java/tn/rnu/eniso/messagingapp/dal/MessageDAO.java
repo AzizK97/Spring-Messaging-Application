@@ -2,8 +2,12 @@ package tn.rnu.eniso.messagingapp.dal;
 
 public interface MessageDAO {
 
-    public void send (int id, int receiverId, int senderId, String body);
+    public void createMessage (Object message);
 
-    public void receive (int id, int receiverId, int senderId, String body);
+    public void deleteMessage (Object message);
+
+    public void readMessage (Object message);
+
+    public void updateMessage (Object message);
 
 }
