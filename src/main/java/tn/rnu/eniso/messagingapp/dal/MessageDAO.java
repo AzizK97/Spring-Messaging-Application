@@ -1,13 +1,22 @@
 package tn.rnu.eniso.messagingapp.dal;
 
-public interface MessageDAO {
+import tn.rnu.eniso.messagingapp.model.MessageDTO;
 
-    public void createMessage (Object message);
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
+import org.springframework.stereotype.Repository;
 
-    public void deleteMessage (Object message);
+@Repository
+public class MessageDAO {
 
-    public void readMessage (Object message);
+    private final ConcurrentHashMap<String, LinkedBlockingQueue<MessageDTO>> queues = new ConcurrentHashMap<>();
 
-    public void updateMessage (Object message);
+    public boolean addMessage (MessageDTO message) throws InterruptedException {
+        return queues.computeIfAbsent(message.getReceiverUserName(), q-> new LinkedBlockingQueue<>()).offer(message);
+    };
 
+    public MessageDTO removeMessage (String receiverName) throws InterruptedException {
+        return queues.computeIfAbsent(receiverName, q-> new LinkedBlockingQueue<>()).poll(1, TimeUnit.HOURS);
+    };
 }

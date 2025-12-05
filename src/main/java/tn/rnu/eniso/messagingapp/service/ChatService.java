@@ -1,18 +1,24 @@
 package tn.rnu.eniso.messagingapp.service;
 
+import org.springframework.stereotype.Service;
+
 import tn.rnu.eniso.messagingapp.dal.MessageDAO;
 import tn.rnu.eniso.messagingapp.model.MessageDTO;
 
-import java.util.concurrent.LinkedBlockingQueue;
+@Service
+public class ChatService {
 
-public class ChatService extends LinkedBlockingQueue<MessageDTO> {
+    private final MessageDAO dao;
 
-    private void sendMessage(MessageDTO message){
-
+    public ChatService(MessageDAO dao) {
+        this.dao = dao;
     }
 
-    public void receiveMessage(MessageDTO message){
-
+    public void sendMessage(MessageDTO message) throws InterruptedException {
+        dao.addMessage(message);
     }
 
+    public MessageDTO receiveMessage(String receiverName) throws InterruptedException {
+        return dao.removeMessage(receiverName);
+    }
 }
