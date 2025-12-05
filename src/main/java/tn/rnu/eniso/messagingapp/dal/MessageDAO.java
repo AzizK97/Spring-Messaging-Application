@@ -13,7 +13,7 @@ public class MessageDAO {
     private final ConcurrentHashMap<String, LinkedBlockingQueue<MessageDTO>> queues = new ConcurrentHashMap<>();
 
     public boolean addMessage (MessageDTO message) throws InterruptedException {
-        return queues.computeIfAbsent(message.getReceiverUserName(), q-> new LinkedBlockingQueue<>()).offer(message);
+        return queues.computeIfAbsent(message.getReceiverUsername(), q-> new LinkedBlockingQueue<>()).offer(message);
     };
 
     public MessageDTO removeMessage (String receiverName) throws InterruptedException {

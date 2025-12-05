@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.RestController;
 import tn.rnu.eniso.messagingapp.model.MessageDTO;
 import tn.rnu.eniso.messagingapp.service.ChatService;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/chat")
 public class ChatController {
@@ -23,7 +25,7 @@ public class ChatController {
     }
 
     @PostMapping("/receive")
-    public MessageDTO receiveMessage(@RequestBody MessageDTO message) throws InterruptedException {
-        return chatService.receiveMessage(message.getReceiverUserName());
+    public List<MessageDTO> receiveMessage(@RequestBody MessageDTO message) throws InterruptedException {
+        return chatService.receiveMessage(message.getReceiverUsername());
     }
 }
